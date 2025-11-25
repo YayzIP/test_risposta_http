@@ -29,13 +29,18 @@ public class Main {
                 switch (status) {
                     case 200:
                         response = "ciao hai raggiunto il sito";
-                        client.sendMessage("HTTP/1.1 404 OK");
-
-                        String contentType = "text/plain";
+                        client.sendMessage("HTTP/1.1 200 OK");
+                        client.sendMessage("Content-Length: " + response.length());
+                        client.sendMessage("Content-Type: text/plain");
+                        client.sendMessage("");
+                        client.sendMessage(response);
 
                         break;
 
                     case 301:
+                        client.sendMessage("HTTP/1.1 301 Moved Permanently");
+                        client.sendMessage("Location: /ciao.html");
+                        client.sendMessage("");
                         break;
 
                     default:
@@ -79,5 +84,15 @@ public class Main {
         }
         return 404;
     }
+
+    /*
+     * public static String createResponse(String body)[
+     * client.sendMessage("HTTP/1.1 404 NOT FOUND");
+     * client.sendMessage("Content-Length: " + body.length());
+     * client.sendMessage("Content-Type: text/html");
+     * client.sendMessage("");
+     * client.sendMessage(body);
+     * ]
+     */
 
 }
