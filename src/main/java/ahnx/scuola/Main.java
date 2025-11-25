@@ -66,9 +66,6 @@ public class Main {
                         break;
                 }
 
-                String contentType = "text/plain";
-
-                client.sendMessage(response);
             }
 
         }
